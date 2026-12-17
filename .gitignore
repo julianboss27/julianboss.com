@@ -6,3 +6,7 @@ references/
 
 # Local preview config
 .claude/
+
+# Private working files: never publish
+BRIEF.md
+content/
