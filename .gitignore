@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Private design references: never publish
+references/
+
+# Local preview config
+.claude/
