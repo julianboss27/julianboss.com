@@ -15,7 +15,7 @@
   --line: var(--taupe);
 
   /* Film-like paper grain: drawn by the browser from this tiny inline SVG, nothing is downloaded. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.28 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.14 -0.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 
   --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -40,7 +40,7 @@
     --date: #C49A78;     /* lighter walnut */
     --line: #6E6255;     /* taupe, toned down for a dark page */
     /* Same grain, as faint light specks */
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.91 0 0 0 0 0.88 0 0 0 0.24 -0.095'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.91 0 0 0 0 0.88 0 0 0 0.12 -0.0475'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 }
 
@@ -194,9 +194,48 @@ h2::before {
 
 /* ---------- Home page ---------- */
 
-.intro p {
-  font-size: 1.25rem;
-  line-height: 1.6;
+/* Intro: opener, a mono log header, then a closing line. */
+.intro .opener {
+  font-size: var(--size-title);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+.log {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.55rem 1rem;
+  margin: 0 0 1.75rem;
+  padding: 1rem 0;
+  border-top: 1px dotted var(--line);
+  border-bottom: 1px dotted var(--line);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.log dt {
+  color: var(--date);
+}
+
+.log dd {
+  margin: 0;
+}
+
+@media (max-width: 30rem) {
+  .log {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .log dd + dt {
+    margin-top: 0.6rem;
+  }
+}
+
+.intro .closing {
+  font-size: 1.1875rem;
 }
 
 main > section {
