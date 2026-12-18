@@ -14,8 +14,20 @@
   --date: var(--walnut);
   --line: var(--taupe);
 
+  /* Film-like paper grain: drawn by the browser from this tiny inline SVG, nothing is downloaded. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.28 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
   --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Type sizes: name > page title > section heading > body > small mono */
+  --size-name: clamp(2.25rem, 1.5rem + 3vw, 3rem);
+  --size-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.125rem);
+  --size-heading: 1.3125rem;
+  --size-body: 1.125rem;
+  --size-small: 0.8125rem;
+
+  --column: 38rem;
 
   color-scheme: light dark;
 }
@@ -27,6 +39,8 @@
     --link: #A9B98C;     /* lighter moss */
     --date: #C49A78;     /* lighter walnut */
     --line: #6E6255;     /* taupe, toned down for a dark page */
+    /* Same grain, as faint light specks */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.91 0 0 0 0 0.88 0 0 0 0.24 -0.095'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 }
 
@@ -39,81 +53,45 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--grain);
   color: var(--text);
   font-family: var(--serif);
-  font-size: 1.125rem;          /* 18px */
+  font-size: var(--size-body);
   line-height: 1.65;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
 }
 
-/* One quiet column, like a page in a notebook. */
+/* One calm column, framed by a header and a footer. */
 .site-header,
 main,
 .site-footer {
-  max-width: 36rem;             /* ~65 characters a line */
+  max-width: var(--column);
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
 
-/* ---------- Mono: the working-log layer ---------- */
-
-.site-name,
-h2,
-.meta,
-.back,
-.note h1 {
-  font-family: var(--mono);
-}
-
-.site-header {
-  padding-top: 3rem;
-  padding-bottom: 2.5rem;
-}
-
-.site-name {
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.site-name:hover {
-  color: var(--link);
+p {
+  margin: 0 0 1rem;
 }
 
 h1,
 h2 {
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.2;
   margin: 0;
-}
-
-h2 {
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  color: var(--date);
-  margin-bottom: 1rem;
-}
-
-h2::before {
-  content: "## ";
-  color: var(--line);
-}
-
-.meta {
-  font-size: 0.8125rem;
-  color: var(--date);
-  letter-spacing: 0.01em;
-}
-
-p {
-  margin: 0 0 1rem;
 }
 
 /* ---------- Links ---------- */
@@ -134,6 +112,86 @@ a:focus-visible {
   border-radius: 2px;
 }
 
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 3rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* On note pages the name is smaller, so the note's own title leads. */
+.site-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.home .site-name {
+  font-size: var(--size-name);
+  letter-spacing: -0.02em;
+}
+
+.site-name a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-name a:hover {
+  color: var(--link);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Mono: the working-log layer ---------- */
+
+h2,
+.meta,
+.back,
+.site-footer {
+  font-family: var(--mono);
+}
+
+h2 {
+  font-size: var(--size-heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+
+h2::before {
+  content: "## ";
+  color: var(--line);
+  font-weight: 400;
+}
+
+.meta {
+  font-size: var(--size-small);
+  color: var(--date);
+  letter-spacing: 0.01em;
+}
+
 /* ---------- Home page ---------- */
 
 .intro p {
@@ -142,15 +200,12 @@ a:focus-visible {
 }
 
 main > section {
-  padding-top: 2.5rem;
-  margin-top: 2.5rem;
-  border-top: 1px solid var(--line);
+  margin-top: 3rem;
+  scroll-margin-top: 1.5rem;
 }
 
 main > section.intro {
-  padding-top: 0;
   margin-top: 0;
-  border-top: 0;
 }
 
 .note-list {
@@ -164,14 +219,18 @@ main > section.intro {
   grid-template-columns: 7.5rem 1fr;
   gap: 1rem;
   align-items: baseline;
-  padding: 0.35rem 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px dotted var(--line);
+}
+
+.note-list li:first-child {
+  border-top: 1px dotted var(--line);
 }
 
 @media (max-width: 30rem) {
   .note-list li {
     grid-template-columns: 1fr;
-    gap: 0;
-    padding: 0.5rem 0;
+    gap: 0.1rem;
   }
 }
 
@@ -189,30 +248,35 @@ main > section.intro {
 
 /* ---------- Note pages ---------- */
 
-.note header {
+.note > header {
   margin-bottom: 2.5rem;
 }
 
-.note h1 {
-  font-size: 1.375rem;
-  margin-top: 0.25rem;
+.note h1,
+main > h1 {
+  font-family: var(--serif);
+  font-size: var(--size-title);
+  letter-spacing: -0.01em;
+  margin-top: 0.35rem;
 }
 
 .note section {
   margin-bottom: 2rem;
 }
 
+.note h2 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
 .back {
   font-size: 0.875rem;
   margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
 }
 
 /* 404 page */
 main > h1 {
-  font-size: 1.5rem;
-  margin: 0.25rem 0 1rem;
+  margin-bottom: 1rem;
 }
 
 /* ---------- Placeholders: easy to spot, easy to delete ---------- */
@@ -231,17 +295,18 @@ main > h1 {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  padding-top: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-top: 5rem;
+  padding-top: 1.25rem;
   padding-bottom: 3rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--size-small);
+  color: var(--date);
 }
 
-/* ---------- Helpers ---------- */
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.site-footer p {
+  margin: 0;
 }
